@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="margin: 0; padding: 0; height: 100%; overflow: hidden;">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:;" />
     <title>OmniPulse Studio</title>
   </head>
-  <body class="bg-slate-950 text-slate-100 antialiased overflow-hidden select-none">
-    <div id="root"></div>
+  <body style="margin: 0; padding: 0; height: 100%; overflow: hidden; background-color: #0b0f19;">
+    <div id="root" style="height: 100%; width: 100%; overflow: hidden;"></div>
     <script type="module" src="/src/renderer/main.tsx"></script>
   </body>
 </html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OmniPulse Studio — Interview Master Guide</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.6;
+      font-size: 13px;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1, h2, h3, h4 {
+      color: #0f172a;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: 26px;
+      border-bottom: 2px solid #0284c7;
+      padding-bottom: 8px;
+      margin-top: 0;
+      color: #0369a1;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-top: 24px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+      color: #0f172a;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 14px;
+      margin-top: 16px;
+      color: #0369a1;
+      page-break-after: avoid;
+    }
+
+    p, li {
+      color: #334155;
+    }
+
+    .quote-box {
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: #0369a1;
+      margin: 14px 0;
+    }
+
+    .answer-box {
+      background: #f8fafc;
+      border-left: 4px solid #10b981;
+      padding: 10px 14px;
+      margin: 8px 0 16px 0;
+      border-radius: 0 6px 6px 0;
+      color: #1e293b;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 12px;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    pre, code {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 11.5px;
+    }
+
+    code {
+      background: #f1f5f9;
+      color: #0369a1;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      line-height: 1.4;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .print-button {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .print-button:hover {
+      background: #0369a1;
+    }
+
+    @media print {
+      .print-button {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="print-button" onclick="window.print()">📥 Print / Save as PDF</button>
+
+  <h1>🎯 OmniPulse Studio — Complete Interview Master Guide</h1>
+  
+  <div class="quote-box">
+    <b>30-Second Elevator Pitch:</b><br>
+    “OmniPulse Studio is an open-source, high-performance desktop database client inspired by Databricks, built with Electron 34, React 19, and TypeScript. It features a pluggable Strategy Pattern architecture for multi-database engines, strict IPC process boundaries, and a revolutionary 'Zero-Blind-Write' AI safety protocol to prevent accidental database corruption.”
+  </div>
+
+  <h2>1. Problem Statement & Motivation</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Legacy Database Client Pain Points</th>
+        <th>How OmniPulse Studio Solves It</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Heavy & Outdated UIs:</b> Java Swing tools (DBeaver, MySQL Workbench) consume gigabytes of RAM and feel sluggish.</td>
+        <td>Engineered with <b>React 19 + Tailwind CSS + Vite</b>, delivering snappy 60fps rendering with modern Databricks-grade dark/light themes.</td>
+      </tr>
+      <tr>
+        <td><b>Blind AI Query Execution Risk:</b> Directly executing AI SQL causes unconstrained <code>DELETE</code> or <code>DROP</code> statements.</td>
+        <td><b>Zero-Blind-Write Protocol:</b> Simulates queries in uncommitted transaction dry-runs with side-by-side visual diffs before commits.</td>
+      </tr>
+      <tr>
+        <td><b>Tight Driver Coupling:</b> Adding databases requires altering core UI code.</td>
+        <td><b>Pluggable Strategy Pattern:</b> All drivers adhere to a unified <code>DatabaseDriver</code> contract, decoupled from the frontend.</td>
+      </tr>
+      <tr>
+        <td><b>Desktop Vulnerabilities:</b> Direct Node.js access in the UI exposes apps to Cross-Site Scripting (XSS) and RCE attacks.</td>
+        <td><b>Strict IPC Boundaries:</b> Context isolation enabled, Node integration disabled; isolated communication via typed <code>contextBridge</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. System Architecture & Boundaries</h2>
+  <pre>
++---------------------------------------------------------------------------------+
+|                          RENDERER PROCESS (React 19 UI)                         |
+|  - Databricks-Grade Workspace Shell (Sidebar Rail, Multi-Tab Workbench)         |
+|  - Offline Monaco SQL Editor (SQL Syntax Highlighting, Consolas Font)           |
+|  - Output Data Grid & Execution Telemetry (Duration in ms, Rows affected)       |
+|  - Clean Right-Click Context Menu (Copy Path, Inline Rename, Delete Tab)       |
++---------------------------------------+-----------------------------------------+
+                                        |
+                          Secure IPC contextBridge
+                        (window.api.db & window.api.ping)
+                                        |
++---------------------------------------v-----------------------------------------+
+|                        MAIN PROCESS (Node.js Desktop Core)                      |
+|  +---------------------------------------------------------------------------+  |
+|  |                 ConnectionManager (Singleton Factory Pattern)             |  |
+|  |  - Active Connection Registry & Lifecycle Management                      |  |
+|  |  - Standardized IPC Response Envelope: { success, data, error }          |  |
+|  +------------------------------------+--------------------------------------+  |
+|                                       |
+|  +------------------------------------v--------------------------------------+  |
+|  |                     Pluggable Strategy: DatabaseDriver                    |  |
+|  |   [SQLiteDriver (WAL Mode)]    [PostgresDriver]    [MySQLDriver] ...      |  |
+|  +---------------------------------------------------------------------------+  |
++---------------------------------------------------------------------------------+
+                                        |
+                +-----------------------+-----------------------+
+                |                                               |
+         Target Databases                                Local Ollama AI
+      (Local Files / TCP Sockets)                      (localhost:11434)
+  </pre>
+
+  <div class="page-break"></div>
+
+  <h2>3. Core Technical Highlights & Engineering Challenges Solved</h2>
+
+  <h3>3.1. Pluggable Strategy & Factory Pattern (Database Core)</h3>
+  <p>Rather than hardcoding database calls inside React components, I defined an explicit <code>DatabaseDriver</code> interface with <code>connect()</code>, <code>disconnect()</code>, <code>query()</code>, and <code>getSchema()</code>.</p>
+  <p>The <code>ConnectionManager</code> implements the <b>Singleton Factory Pattern</b>, managing connection pools and returning standardized responses (<code>{ success, data, error }</code>) so the app never throws unhandled IPC exceptions.</p>
+
+  <h3>3.2. Hardware-Level DirectX & GPU Jitter Bug</h3>
+  <p>During initial testing on Windows with AMD/Intel graphics, the screen experienced micro-jitter when dragging the splitter. The logs revealed: <code>AMD VideoProcessorGetOutputExtension failed: 0x80070057</code>.</p>
+  <p><b>Solution:</b> In Electron's main process, I disabled hardware composition acceleration via <code>app.disableHardwareAcceleration()</code> and <code>app.commandLine.appendSwitch('disable-gpu-compositing')</code>, and introduced an invisible mouse-capture overlay during drag events. This completely eliminated all screen shaking.</p>
+
+  <h3>3.3. Offline Monaco Editor Integration</h3>
+  <p>By default, <code>@monaco-editor/react</code> loads editor web-workers from an external Cloudflare CDN (<code>cdn.jsdelivr.net</code>), which is blocked by Electron's strict Content Security Policy (CSP). I installed the standalone <code>monaco-editor</code> package and configured <code>loader.config({ monaco })</code> to bundle workers locally, achieving 100% offline functionality.</p>
+
+  <h3>3.4. High-Performance SQLite WAL Mode</h3>
+  <p>Standard SQLite locking locks the entire file on writes. I enforced Write-Ahead Logging (<code>PRAGMA journal_mode = WAL;</code>) and <code>PRAGMA foreign_keys = ON;</code> inside the SQLite driver, allowing non-blocking concurrent reads while background transactions execute.</p>
+
+  <h2>4. Top 10 Technical Interview Questions & Model Answers</h2>
+
+  <p><b>Q1: What is the high-level architecture of your project?</b></p>
+  <div class="answer-box">
+    <b>Answer:</b> “OmniPulse Studio uses a 3-tier decoupled architecture:
+    1. <b>Renderer Process:</b> React 19 UI with Monaco Editor and virtualized tables.
+    2. <b>Preload Bridge:</b> Secure contextBridge exposing typed IPC channels with zero Node.js access.
+    3. <b>Main Process:</b> Node.js runtime executing the Singleton ConnectionManager and pluggable DatabaseDrivers using the Strategy Pattern.”
+  </div>
+
+  <p><b>Q2: What is the "Zero-Blind-Write" AI safety protocol?</b></p>
+  <div class="answer-box">
+    <b>Answer:</b> “When an AI assistant proposes a mutating query (<code>UPDATE</code>, <code>DELETE</code>), it executes inside an uncommitted transaction dry-run (<code>BEGIN TRANSACTION; ... ROLLBACK;</code>). The engine captures the state of affected rows before and after execution, rendering a side-by-side Visual Diff (Red = Old, Green = New). Execution commits permanently only when the user explicitly clicks 'Approve'.”
+  </div>
+
+  <p><b>Q3: Why did you choose Electron over Tauri for this project?</b></p>
+  <div class="answer-box">
+    <b>Answer:</b> “Enterprise database clients require native streaming pipelines to prevent memory bloat on multi-gigabyte queries. Electron provides native Node.js socket streams and direct C++ bindings (such as <code>better-sqlite3</code> and <code>pg-query-stream</code>), allowing data to pipe directly from DB sockets to disk without Webview serialization overhead.”
+  </div>
+
+  <p><b>Q4: How do you handle database credentials securely?</b></p>
+  <div class="answer-box">
+    <b>Answer:</b> “Credentials are never saved in plaintext or localStorage. On the backend, passwords are encrypted using Electron's native <code>safeStorage</code> API, which delegates to the host OS keychain: Windows Data Protection API (DPAPI) on Windows and Keychain on macOS.”
+  </div>
+
+  <p><b>Q5: How did you implement the inline tab renaming feature?</b></p>
+  <div class="answer-box">
+    <b>Answer:</b> “When a user right-clicks and chooses 'Rename' (or double-clicks a tab header), local state sets <code>editingTabId</code>. The tab header conditionally renders an autofocus text input. On pressing Enter or blurring, the new title updates the tabs state array and shows a confirmation toast notification.”
+  </div>
+
+  <div class="page-break"></div>
+
+  <p><b>Q6: How does the app handle millions of rows without crashing the browser?</b></p>
+  <div class="answer-box">
+    <b>Answer:</b> “Instead of standard HTML rendering which creates tens of thousands of DOM nodes and freezes the browser, OmniPulse uses <b>DOM Virtualization</b>. Regardless of whether there are 1,000 or 100,000 rows in memory, the DOM only creates and renders the ~30 rows visible within the viewport.”
+  </div>
+
+  <p><b>Q7: What design patterns did you use in the codebase?</b></p>
+  <div class="answer-box">
+    <b>Answer:</b> “I used two core GoF patterns:
+    1. <b>Strategy Pattern:</b> Decouples database operations behind a standard <code>DatabaseDriver</code> contract.
+    2. <b>Singleton Factory Pattern:</b> <code>ConnectionManager.getInstance()</code> ensures a single connection pool registry exists, preventing memory leaks.”
+  </div>
+
+  <p><b>Q8: How did you solve the __dirname issue in modern Electron ES modules?</b></p>
+  <div class="answer-box">
+    <b>Answer:</b> “Because package.json specifies <code>type: 'module'</code>, standard CommonJS <code>__dirname</code> is undefined. I resolved it using <code>fileURLToPath(import.meta.url)</code> and <code>createRequire(import.meta.url)</code> for native C++ addons, allowing smooth ESM bundling with Vite.”
+  </div>
+
+  <p><b>Q9: How did you make Monaco Editor match the application theme seamlessly?</b></p>
+  <div class="answer-box">
+    <b>Answer:</b> “I defined custom Monaco themes using <code>monaco.editor.defineTheme('omnipulse-dark', ...)</code>, mapping the editor background, line number gutters, and active line indicators to the exact application palette (<code>#0b0f19</code>). In light mode, it shifts to clean pure white.”
+  </div>
+
+  <p><b>Q10: What were the key engineering trade-offs you made?</b></p>
+  <div class="answer-box">
+    <b>Answer:</b> “I prioritized memory efficiency and security over rapid prototyping shortcuts. For example, instead of allowing direct Node.js access in React for quick queries, I enforced a strict contextBridge boundary with structured error envelopes. Similarly, I bundled Monaco locally rather than using CDNs, ensuring high-reliability offline support.”
+  </div>
+
+  <h2>5. Quick Code Tour (Files to Show the Interviewer)</h2>
+  <ul>
+    <li><code>src/main/db/types.ts</code> — Demonstrates clean TypeScript typing and Strategy interface design.</li>
+    <li><code>src/main/db/drivers/sqlite.ts</code> — Demonstrates WAL mode, DDL/DML handling, and schema introspection.</li>
+    <li><code>src/main/db/index.ts</code> — Demonstrates Singleton Factory and connection lifecycle management.</li>
+    <li><code>src/preload/index.ts</code> — Demonstrates secure context isolation and typed IPC wrappers.</li>
+    <li><code>src/renderer/App.tsx</code> — Demonstrates Databricks UI layout, offline Monaco editor, zero-jitter splitter, and custom context menu.</li>
+  </ul>
+
+</body>
+</html>

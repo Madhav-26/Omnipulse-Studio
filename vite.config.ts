@@ -11,6 +11,14 @@ export default defineConfig({
       main: {
         // Electron main process entry point
         entry: 'src/main/index.ts',
+        vite: {
+          build: {
+            rollupOptions: {
+              // Native C++ binaries and DB driver externals
+              external: ['better-sqlite3', 'pg', 'pg-native', 'mysql2', 'mysql2/promise'],
+            },
+          },
+        },
       },
       preload: {
         // Preload script that bridges main and renderer securely

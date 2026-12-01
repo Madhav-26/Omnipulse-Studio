@@ -21,7 +21,12 @@ Thumbs.db
 .env.local
 *.sqlite
 *.sqlite3
+*.sqlite-wal
+*.sqlite-shm
 *.db
+*.db-wal
+*.db-shm
+.credentials.vault
 
 # Editor configurations
 .vscode/*

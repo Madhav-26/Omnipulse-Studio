@@ -19,7 +19,9 @@
   "license": "MIT",
   "type": "module",
   "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
@@ -29,7 +31,12 @@
     "vite-plugin-electron": "^1.2.0"
   },
   "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "better-sqlite3": "^13.2.0",
     "lucide-react": "^1.77.0",
+    "monaco-editor": "^0.57.0",
+    "mysql2": "^3.24.6",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }
